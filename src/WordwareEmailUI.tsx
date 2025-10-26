@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 
-const API_URL =
-  "/api/wordware/released-app/be71501b-0e7e-421f-8653-1a39237221c0/run";
+const API_URL = "/api/wordware/run";
+
 const API_KEY = "ww-6ka2SyX65Uaz0dfFOO0B4yeBM3p1MYSHDqA1f5ha43YRDjaqZGUqdC";
 
 function normalizeReceivers(input: string): string {
@@ -226,7 +226,6 @@ export default function WordwareEmailUI() {
       const res = await fetch(API_URL, {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${API_KEY}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),

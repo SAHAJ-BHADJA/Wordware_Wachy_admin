@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api/wordware': {
-        target: 'https://app.wordware.ai',
+        target: 'https://app.wordware.ai/api/released-app/be71501b-0e7e-421f-8653-1a39237221c0',
         changeOrigin: true,
         secure: true,
         rewrite: (path) => path.replace(/^\/api\/wordware/, '/api'),
