@@ -148,15 +148,9 @@ const SAMPLE_HTML = `<!doctype html>
 
 export default function WordwareEmailUI() {
   const [emails, setEmails] = useState("sahajbhadja10@gmail.com");
-  const [subject, setSubject] = useState("Snacks time");
-  const [receiver, setReceiver] = useState(
-    [
-      "team@yourcompany.com",
-      "snacks@yourcompany.com",
-      "ops@yourcompany.com",
-    ].join("\n")
-  );
-  const [body, setBody] = useState(SAMPLE_HTML);
+  const [subject, setSubject] = useState("");
+  const [receiver, setReceiver] = useState("");
+  const [body, setBody] = useState("");
 
   const [sending, setSending] = useState(false);
   const [resp, setResp] = useState<any>(null);
@@ -168,7 +162,7 @@ export default function WordwareEmailUI() {
     if (draft) {
       try {
         const d = JSON.parse(draft);
-        setEmails(d.emails ?? emails);
+        if (d.emails) setEmails(d.emails);
         setSubject(d.subject ?? subject);
         setReceiver(d.receiver ?? receiver);
         setBody(d.body ?? body);
@@ -197,7 +191,7 @@ export default function WordwareEmailUI() {
         body: body,
         receiver: normalizedReceiver,
       },
-      version: "^1.2",
+      version: "^1.4",
     }),
     [emails, subject, body, normalizedReceiver]
   );
@@ -278,7 +272,8 @@ export default function WordwareEmailUI() {
                   className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring"
                   value={emails}
                   onChange={(e) => setEmails(e.target.value)}
-                  placeholder="sender@yourcompany.com"
+                  placeholder="sahajbhadja10@gmail.com"
+                  readOnly
                 />
               </div>
               <div className="md:col-span-2">
